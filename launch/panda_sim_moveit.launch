@@ -1,0 +1,30 @@
+<launch>
+  <!-- Launch Panda in Gazebo with MoveIt -->
+  <arg name="paused"      default="false"/>
+  <arg name="use_sim_time" default="true"/>
+  <arg name="gui"         default="true"/>
+  <arg name="headless"    default="false"/>
+  <arg name="debug"       default="false"/>
+  <arg name="load_gripper" default="true"/>
+  <arg name="pipeline"    default="ompl"/>
+
+  <!-- Gazebo + Panda -->
+  <include file="$(find franka_gazebo)/launch/panda.launch">
+    <arg name="paused"       value="$(arg paused)"/>
+    <arg name="use_sim_time" value="$(arg use_sim_time)"/>
+    <arg name="gui"          value="$(arg gui)"/>
+    <arg name="use_gripper"  value="$(arg load_gripper)"/>
+  </include>
+
+  <!-- MoveIt -->
+  <include file="$(find panda_moveit_config)/launch/move_group.launch">
+    <arg name="load_gripper" value="$(arg load_gripper)"/>
+    <arg name="pipeline"     value="$(arg pipeline)"/>
+  </include>
+
+  <!-- RViz -->
+  <include file="$(find panda_moveit_config)/launch/moveit_rviz.launch">
+    <arg name="rviz_config" value="$(find panda_moveit_config)/launch/moveit.rviz"/>
+  </include>
+
+</launch>
